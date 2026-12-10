@@ -26,66 +26,116 @@ export interface FluteHandle {
 }
 
 const MAIN_KEYS: { id: FluteKey; x: number; num: string }[] = [
-  { id: 'L1', x: 350, num: '1' },
-  { id: 'L2', x: 395, num: '2' },
-  { id: 'L3', x: 440, num: '3' },
-  { id: 'R4', x: 500, num: '4' },
-  { id: 'R5', x: 545, num: '5' },
-  { id: 'R6', x: 590, num: '6' },
+  { id: 'L1', x: 330, num: '1' },
+  { id: 'L2', x: 378, num: '2' },
+  { id: 'L3', x: 426, num: '3' },
+  { id: 'R4', x: 486, num: '4' },
+  { id: 'R5', x: 534, num: '5' },
+  { id: 'R6', x: 582, num: '6' },
 ];
 
-const SIDE_KEYS: { id: FluteKey; x: number; y: number; label: string; rodTo: number }[] = [
-  { id: 'vent', x: 197, y: 62, label: 'thumb', rodTo: 96 },
-  { id: 'C', x: 251, y: 62, label: 'C', rodTo: 96 },
-  { id: 'Csharp', x: 293, y: 62, label: 'C♯', rodTo: 96 },
-  { id: 'B', x: 660, y: 152, label: 'B', rodTo: 138 },
+// Side keys: cups above the tube, except the B key under it. At rest they hover off the tube.
+const SIDE_KEYS: { id: FluteKey; x: number; label: string; below: boolean }[] = [
+  { id: 'vent', x: 197, label: 'thumb', below: false },
+  { id: 'C', x: 251, label: 'C', below: false },
+  { id: 'Csharp', x: 293, label: 'C♯', below: false },
+  { id: 'B', x: 660, label: 'B', below: true },
 ];
+
+const TUBE_Y = 116; // tube centreline: tone holes and main keys sit on it.
 
 export const buildFlute = (): FluteHandle => {
   const svg = svgEl('svg', {
-    viewBox: '0 0 920 220',
+    viewBox: '0 0 920 232',
     role: 'img',
-    'aria-label': 'A concert flute; the keys to hold light up',
+    'aria-label': 'A concert flute seen from the key side: open keys show their tone hole, held keys close it and glow',
   }) as unknown as SVGSVGElement;
 
   const defs = svgEl('defs');
-  const grad = svgEl('linearGradient', { id: 'silver', x1: 0, y1: 0, x2: 0, y2: 1 });
-  grad.append(
-    svgEl('stop', { offset: '0%', 'stop-color': '#e9eef2' }),
-    svgEl('stop', { offset: '45%', 'stop-color': '#b6c1cb' }),
-    svgEl('stop', { offset: '100%', 'stop-color': '#78848f' }),
+  const lin = (id: string, stops: [string, string][]): SVGElement => {
+    const g = svgEl('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+    for (const [offset, color] of stops) g.append(svgEl('stop', { offset, 'stop-color': color }));
+    return g;
+  };
+  defs.append(
+    lin('silver', [
+      ['0%', '#f7fafc'], ['16%', '#e2e9ed'], ['42%', '#c2ccd4'],
+      ['68%', '#97a3ad'], ['88%', '#79858f'], ['100%', '#66717b'],
+    ]),
+    lin('tenon', [
+      ['0%', '#cfd8de'], ['45%', '#9aa6b0'], ['100%', '#6d7883'],
+    ]),
+    lin('cup', [
+      ['0%', '#eef2f5'], ['40%', '#cfd8de'], ['75%', '#a7b2bc'], ['100%', '#8b96a0'],
+    ]),
   );
-  defs.append(grad);
+  const holeGrad = svgEl('radialGradient', { id: 'hole', cx: '50%', cy: '45%', r: '65%' });
+  holeGrad.append(
+    svgEl('stop', { offset: '0%', 'stop-color': '#0a0e12' }),
+    svgEl('stop', { offset: '70%', 'stop-color': '#161d24' }),
+    svgEl('stop', { offset: '100%', 'stop-color': '#2a343d' }),
+  );
+  const padGrad = svgEl('radialGradient', { id: 'pad', cx: '38%', cy: '32%', r: '80%' });
+  padGrad.append(
+    svgEl('stop', { offset: '0%', 'stop-color': '#e6ebef' }),
+    svgEl('stop', { offset: '60%', 'stop-color': '#bfc9d1' }),
+    svgEl('stop', { offset: '100%', 'stop-color': '#98a3ad' }),
+  );
+  defs.append(holeGrad, padGrad);
   svg.append(defs);
 
-  // Tube, headjoint tint, lip plate, foot cap.
-  svg.append(svgEl('rect', { x: 70, y: 96, width: 780, height: 42, rx: 21, class: 'tube' }));
-  svg.append(svgEl('rect', { x: 70, y: 96, width: 150, height: 42, rx: 21, class: 'tube-head' }));
-  svg.append(svgEl('ellipse', { cx: 118, cy: 117, rx: 30, ry: 14, class: 'lip' }));
-  svg.append(svgEl('ellipse', { cx: 118, cy: 117, rx: 13, ry: 5.5, class: 'lip-hole' }));
-  svg.append(svgEl('rect', { x: 850, y: 102, width: 16, height: 30, rx: 7, class: 'cap' }));
+  // The shadow the instrument casts.
+  svg.append(svgEl('ellipse', { cx: 470, cy: 214, rx: 392, ry: 9, class: 'ground' }));
+  svg.append(svgEl('ellipse', { cx: 470, cy: 213, rx: 356, ry: 5.5, class: 'ground core' }));
 
-  // Side keys: a pad with a rod down to the tube.
-  for (const k of SIDE_KEYS) {
-    const g = svgEl('g', { 'data-key': k.id, class: 'key' });
-    const rodTop = k.y < 96 ? k.y + 16 : 138;
-    const rodBottom = k.y < 96 ? 96 : k.y;
-    g.append(svgEl('line', { x1: k.x, y1: rodTop, x2: k.x, y2: rodBottom, class: 'rod' }));
-    g.append(svgEl('rect', { x: k.x - 16, y: k.y, width: 32, height: 16, rx: 8, class: 'key-pad' }));
-    g.append(text(k.label, { x: k.x, y: k.y < 96 ? k.y - 8 : k.y + 32, class: 'keylab' }));
-    svg.append(g);
-  }
+  // Tube: crown, head joint, tenon rings, body, foot.
+  svg.append(svgEl('rect', { x: 60, y: 92, width: 800, height: 48, rx: 24, class: 'tube' }));
+  svg.append(svgEl('rect', { x: 84, y: 99, width: 752, height: 7, rx: 3.5, class: 'shine' }));
+  svg.append(svgEl('rect', { x: 84, y: 126, width: 752, height: 8, rx: 4, class: 'shade' }));
+  svg.append(svgEl('rect', { x: 40, y: 98, width: 26, height: 36, rx: 9, class: 'tenon' }));
+  svg.append(svgEl('rect', { x: 62, y: 94, width: 8, height: 44, rx: 3, class: 'tenon' }));
+  svg.append(svgEl('rect', { x: 224, y: 88, width: 14, height: 56, rx: 5, class: 'tenon' }));
+  svg.append(svgEl('rect', { x: 748, y: 88, width: 14, height: 56, rx: 5, class: 'tenon' }));
+  svg.append(svgEl('rect', { x: 852, y: 96, width: 12, height: 40, rx: 6, class: 'tenon' }));
 
-  // The six main keys on the tube.
+  // Lip plate and embouchure hole.
+  svg.append(svgEl('ellipse', { cx: 128, cy: 116, rx: 36, ry: 17, class: 'lip' }));
+  svg.append(svgEl('ellipse', { cx: 136, cy: 116, rx: 16, ry: 7.5, class: 'lip-hole' }));
+
+  // Main keys: a tone hole in the tube, and a cup that seats onto it when held.
   for (const k of MAIN_KEYS) {
     const g = svgEl('g', { 'data-key': k.id, class: 'key' });
-    g.append(svgEl('circle', { cx: k.x, cy: 117, r: 18, class: 'key-ring' }));
-    g.append(svgEl('circle', { cx: k.x, cy: 117, r: 12, class: 'key-pad' }));
-    g.append(text(k.num, { x: k.x, y: 170, class: 'keylab' }));
+    g.append(svgEl('circle', { cx: k.x, cy: TUBE_Y, r: 12.5, class: 'hole' }));
+    g.append(svgEl('ellipse', { cx: k.x + 2, cy: TUBE_Y + 9, rx: 14, ry: 4.5, class: 'cupshadow' }));
+    const holder = svgEl('g', { transform: `translate(${k.x} ${TUBE_Y})` });
+    const cup = svgEl('g', { class: 'cup cup-hole' });
+    cup.append(svgEl('circle', { r: 15, class: 'cupbody' }));
+    cup.append(svgEl('circle', { r: 10, class: 'cuppad' }));
+    cup.append(svgEl('ellipse', { cx: -4.5, cy: -5.5, rx: 6, ry: 3.5, class: 'cupshine' }));
+    holder.append(cup);
+    g.append(holder);
+    g.append(text(k.num, { x: k.x, y: 172, class: 'keylab' }));
     svg.append(g);
   }
-  svg.append(text('left hand', { x: 395, y: 196, class: 'handlab' }));
-  svg.append(text('right hand', { x: 545, y: 196, class: 'handlab' }));
+
+  // Side keys: an elongated cup on a short arm reaching to the tube.
+  for (const k of SIDE_KEYS) {
+    const g = svgEl('g', { 'data-key': k.id, class: 'key' });
+    g.append(svgEl('ellipse', { cx: k.x + 1, cy: k.below ? 139 : 93, rx: 8, ry: 2.5, class: 'cupshadow' }));
+    const holder = svgEl('g', { transform: `translate(${k.x} ${k.below ? 152 : 62})` });
+    const cup = svgEl('g', { class: `cup ${k.below ? 'cup-down' : 'cup-up'}` });
+    cup.append(svgEl('rect', { x: -3, y: k.below ? -24 : 8, width: 6, height: 24, rx: 2.5, class: 'arm' }));
+    cup.append(svgEl('rect', { x: -17, y: -8, width: 34, height: 16, rx: 8, class: 'cupbody' }));
+    cup.append(svgEl('rect', { x: -12, y: -4.5, width: 24, height: 9, rx: 4.5, class: 'cuppad' }));
+    cup.append(svgEl('ellipse', { cx: -6, cy: -3, rx: 7, ry: 2.5, class: 'cupshine' }));
+    holder.append(cup);
+    g.append(holder);
+    g.append(text(k.label, { x: k.x, y: k.below ? 186 : 40, class: 'keylab' }));
+    svg.append(g);
+  }
+
+  svg.append(text('left hand', { x: 378, y: 200, class: 'handlab' }));
+  svg.append(text('right hand', { x: 534, y: 200, class: 'handlab' }));
 
   return {
     el: svg,

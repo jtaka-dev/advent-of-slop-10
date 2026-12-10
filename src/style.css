@@ -229,47 +229,119 @@ h1 {
 
 .tube {
   fill: url(#silver);
-  stroke: #55636f;
-  stroke-width: 1.5;
+  stroke: #4a555f;
+  stroke-width: 1.2;
 }
 
-.tube-head {
-  fill: #a8b4be;
-  stroke: #55636f;
-  stroke-width: 1.5;
+.shine {
+  fill: #ffffff;
+  opacity: 0.4;
+}
+
+.shade {
+  fill: #10161c;
+  opacity: 0.18;
+}
+
+.tenon {
+  fill: url(#tenon);
+  stroke: #4a555f;
+  stroke-width: 1.2;
 }
 
 .lip {
-  fill: #cfd8df;
-  stroke: #55636f;
-  stroke-width: 1.5;
+  fill: url(#pad);
+  stroke: #57646e;
+  stroke-width: 1.2;
 }
 
 .lip-hole {
-  fill: #232b33;
+  fill: #0d1319;
+  stroke: #39444d;
+  stroke-width: 1;
 }
 
-.cap {
-  fill: url(#silver);
-  stroke: #55636f;
+.ground {
+  fill: #000000;
+  opacity: 0.22;
+}
+
+.ground.core {
+  opacity: 0.18;
+}
+
+.hole {
+  fill: url(#hole);
+  stroke: #313c45;
   stroke-width: 1.5;
 }
 
-.rod {
-  stroke: #77848f;
-  stroke-width: 3;
+.cupshadow {
+  fill: #000000;
+  opacity: 0.25;
+  transition: opacity 0.09s ease;
 }
 
-.key-ring {
-  fill: #232b33;
-  stroke: #5a6873;
+.arm {
+  fill: #8b96a0;
+  stroke: #57646e;
+  stroke-width: 0.8;
+}
+
+.cupbody {
+  fill: url(#cup);
+  stroke: #4d5963;
   stroke-width: 1.5;
 }
 
-.key-pad {
-  fill: #cfd8df;
-  stroke: #55636f;
-  stroke-width: 1.5;
+.cuppad {
+  fill: url(#pad);
+  stroke: #6d7883;
+  stroke-width: 0.8;
+}
+
+.cupshine {
+  fill: #ffffff;
+  opacity: 0.5;
+}
+
+/* At rest the cups hover off the tube so the tone holes show; held keys seat onto them. */
+.cup {
+  transition: transform 0.09s ease;
+}
+
+.cup-hole {
+  transform: translate(-7px, -9px);
+}
+
+.cup-up {
+  transform: translate(-6px, -8px);
+}
+
+.cup-down {
+  transform: translate(6px, 8px);
+}
+
+.key.on .cup {
+  transform: translate(0, 0);
+}
+
+.key.on .cupshadow {
+  opacity: 0;
+}
+
+.key.on .cupbody {
+  fill: var(--accent);
+  stroke: #a86f14;
+}
+
+.key.on .cuppad {
+  fill: #ffd08a;
+  stroke: #c98d2a;
+}
+
+.key.on {
+  filter: drop-shadow(0 0 6px rgba(245, 168, 60, 0.9));
 }
 
 .keylab,
@@ -282,19 +354,6 @@ h1 {
 .handlab {
   font-size: 12px;
   font-style: italic;
-}
-
-.key.on .key-pad {
-  fill: var(--accent);
-  stroke: var(--accent);
-}
-
-.key.on .key-ring {
-  stroke: var(--accent);
-}
-
-.key.on {
-  filter: drop-shadow(0 0 6px rgba(245, 168, 60, 0.9));
 }
 
 /* Keyboard pads */
