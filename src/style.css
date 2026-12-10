@@ -1,0 +1,388 @@
+:root {
+  --bg: #0f1418;
+  --panel: #171e24;
+  --line: #2b3640;
+  --ink: #e9eef3;
+  --muted: #8fa0ad;
+  --accent: #f5a83c;
+  --accent-ink: #241703;
+  --ok: #6fd39a;
+  --err: #ff7a76;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1100px 500px at 50% -120px, #1c2835, var(--bg));
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 16px 56px;
+}
+
+h1 {
+  margin: 18px 0 4px;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+}
+
+.tag {
+  margin: 0 0 14px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Song buttons */
+
+.songs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.songs button,
+.songbtns button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.songs button:hover,
+.songbtns button:hover {
+  border-color: var(--muted);
+}
+
+.songs button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Stage: song bar, status, sheet music */
+
+.stage {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px 10px;
+  margin-bottom: 18px;
+}
+
+.songbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.songbtns {
+  display: flex;
+  gap: 8px;
+}
+
+.songbtns button {
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 14px;
+}
+
+#again {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.status {
+  min-height: 24px;
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#score svg {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  height: auto;
+}
+
+.now {
+  margin: 2px 0 6px;
+  color: var(--muted);
+  min-height: 24px;
+}
+
+/* Sheet music */
+
+.staff {
+  stroke: #3d4a56;
+  stroke-width: 1.2;
+}
+
+.bar {
+  stroke: #55636f;
+  stroke-width: 1.4;
+}
+
+.bar-end {
+  stroke-width: 4;
+}
+
+.clef {
+  fill: var(--muted);
+  font-size: 76px;
+  font-family: 'Noto Music', 'Apple Symbols', 'Segoe UI Symbol', serif;
+}
+
+.note {
+  color: var(--ink);
+}
+
+.note .head {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.note .stem {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.note .ledger {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.note .acc {
+  fill: var(--muted);
+  font-size: 15px;
+}
+
+.note.done .head,
+.note.done .stem {
+  fill: var(--ok);
+  stroke: var(--ok);
+}
+
+.note.done .ledger {
+  stroke: var(--ok);
+}
+
+.note.current .head,
+.note.current .stem {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.note.current .ledger {
+  stroke: var(--accent);
+}
+
+.note.current {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.note.wrong .head,
+.note.wrong .stem {
+  fill: var(--err);
+  stroke: var(--err);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Flute diagram */
+
+#flutebox {
+  margin-bottom: 20px;
+}
+
+#flutebox svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tube {
+  fill: url(#silver);
+  stroke: #55636f;
+  stroke-width: 1.5;
+}
+
+.tube-head {
+  fill: #a8b4be;
+  stroke: #55636f;
+  stroke-width: 1.5;
+}
+
+.lip {
+  fill: #cfd8df;
+  stroke: #55636f;
+  stroke-width: 1.5;
+}
+
+.lip-hole {
+  fill: #232b33;
+}
+
+.cap {
+  fill: url(#silver);
+  stroke: #55636f;
+  stroke-width: 1.5;
+}
+
+.rod {
+  stroke: #77848f;
+  stroke-width: 3;
+}
+
+.key-ring {
+  fill: #232b33;
+  stroke: #5a6873;
+  stroke-width: 1.5;
+}
+
+.key-pad {
+  fill: #cfd8df;
+  stroke: #55636f;
+  stroke-width: 1.5;
+}
+
+.keylab,
+.handlab {
+  fill: var(--muted);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.handlab {
+  font-size: 12px;
+  font-style: italic;
+}
+
+.key.on .key-pad {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.key.on .key-ring {
+  stroke: var(--accent);
+}
+
+.key.on {
+  filter: drop-shadow(0 0 6px rgba(245, 168, 60, 0.9));
+}
+
+/* Keyboard pads */
+
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.pad {
+  width: 66px;
+  height: 58px;
+  border-radius: 12px;
+  border: 1px solid #3c4854;
+  background: linear-gradient(#39434d, #232a31);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font: inherit;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pad .k {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.pad .n {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pad.on {
+  background: linear-gradient(#ffc36b, #f5a83c);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 16px rgba(245, 168, 60, 0.45);
+}
+
+.pad.on .n {
+  color: #57400f;
+}
+
+body.listening .keys {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 22px;
+}
+
+kbd {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  .pad {
+    width: 44px;
+    height: 50px;
+  }
+
+  .pad .n {
+    font-size: 10px;
+  }
+}

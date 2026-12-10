@@ -1,29 +1,24 @@
-# My Advent of AI Slop entry
+# Concert flute
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Play the concert flute with your keyboard. `Z`–`M` covers the first octave, `Q`–`U` the second, and the number row
+plays the sharps. Every note shows its fingering on a diagram of the flute: the keys to hold light up.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Three songs come with the page — Ode to Joy, Mary Had a Little Lamb, and Twinkle, Twinkle, Little Star. Pick one and
+play along: the sheet music highlights the note to play next and moves on when you play it. A Listen button plays the
+tune first if you want to hear it. Or stay in free play and noodle.
 
-## Publishing
+The sound is synthesised in the browser with the Web Audio API — a sine tone with a little octave harmonic, filtered
+noise for breath, and a vibrato that swells in. There are no audio files.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+None: all sound is generated in the browser, and the flute and sheet music are drawn as SVG.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+Built with omp, an agent running Claude on a local llama.cpp server (`qwen4-35b-a3b`). Token usage is not tracked by
+the agent; this page took a handful of edits — a few TypeScript modules for the notes and fingerings, the songs, the
+synth, and the drawing, plus the page around them.
 
 ```sh
 pnpm install
